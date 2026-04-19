@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="คลินิกทันตกรรม ดร. อารยา — บริการทันตกรรมระดับพรีเมียมใจกลางกรุงเทพมหานคร">
+  <title>{{ clinic.name }} | กรุงเทพมหานคร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ NAVBAR -->
+<header id="navbar">
+  <nav>
+    <a href="#top" class="brand">
+      <span>🦷</span>
+      <div>
+        <div class="brand-name">{{ clinic.name }}</div>
+        <div class="brand-sub">{{ clinic.name_en }}</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#services">บริการ</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#testimonials">รีวิว</a>
+      <a href="#contact">ติดต่อเรา</a>
+      <a href="#contact" class="btn-book">จองเลย</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="เปิด/ปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about"        onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+    <a href="#services"     onclick="closeMobileMenu()">บริการ</a>
+    <a href="#pricing"      onclick="closeMobileMenu()">ราคา</a>
+    <a href="#testimonials" onclick="closeMobileMenu()">รีวิว</a>
+    <a href="#contact"      onclick="closeMobileMenu()">ติดต่อเรา</a>
+    <a href="#contact" class="btn-book-mobile" onclick="closeMobileMenu()">จองนัดหมาย</a>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════ HERO -->
+<section id="top">
+  <div class="hero-decor" style="width:500px;height:500px;top:-200px;left:-200px;background:rgba(255,255,255,.03)"></div>
+  <div class="hero-decor" style="width:700px;height:700px;bottom:-300px;right:-300px;background:rgba(255,255,255,.025)"></div>
+  <div class="hero-gold-bar"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">📍 สุขุมวิท · กรุงเทพมหานคร · ประเทศไทย</div>
+      <h1 class="hero-title">
+        รอยยิ้มที่สมบูรณ์แบบ<br>ของคุณ <span>เริ่มต้นที่นี่</span>
+      </h1>
+      <p class="hero-desc">
+        บริการทันตกรรมระดับโลก ใจกลางกรุงเทพมหานคร ตั้งแต่การตรวจฟันทั่วไป
+        ไปจนถึงการทำสวยรอยยิ้มครบชุด — ในราคาที่เข้าถึงได้
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">จองคำปรึกษาฟรี</a>
+        <a href="#services" class="btn-secondary">บริการของเรา ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-val">12+</div><div class="hero-stat-lbl">ปีประสบการณ์</div></div>
+        <div><div class="hero-stat-val">40+</div><div class="hero-stat-lbl">ประเทศที่ให้บริการ</div></div>
+        <div><div class="hero-stat-val">98%</div><div class="hero-stat-lbl">ผู้ป่วยพึงพอใจ</div></div>
+        <div><div class="hero-stat-val">8k+</div><div class="hero-stat-lbl">รอยยิ้มที่มีความสุข</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🦷</div>
+        <div class="hero-card-name">{{ clinic.doctor.name }}</div>
+        <div class="hero-card-title">{{ clinic.doctor.title }}</div>
+        <div class="hero-card-row"><span class="hero-card-row-lbl">📅 จันทร์ – ศุกร์</span><span class="hero-card-row-val">{{ clinic.hours.monday_friday }}</span></div>
+        <div class="hero-card-row"><span class="hero-card-row-lbl">📅 เสาร์</span><span class="hero-card-row-val">{{ clinic.hours.saturday }}</span></div>
+        <div class="hero-card-row"><span class="hero-card-row-lbl">📅 อาทิตย์</span><span class="hero-card-row-val">{{ clinic.hours.sunday }}</span></div>
+        <div class="hero-card-row"><span class="hero-card-row-lbl">📞 โทรศัพท์</span><span class="hero-card-row-val">{{ clinic.phone }}</span></div>
+        <div class="hero-card-row" style="border:none;padding:0"><span class="hero-card-row-lbl">💬 LINE</span><span class="hero-card-row-val">{{ clinic.line_id }}</span></div>
+        <div class="hero-lang-badge">🌍 บริการเป็น <strong>ภาษาไทย อังกฤษ และญี่ปุ่น</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <span class="section-label">เกี่ยวกับคลินิก</span>
+    <h2 class="section-title">พบ ดร. อารยา</h2>
+    <div class="about-grid">
+      <div>
+        <div class="doctor-card">
+          <div class="gold-bar"></div>
+          <div class="doctor-avatar">👩‍⚕️</div>
+          <div class="doctor-name">{{ clinic.doctor.name }}</div>
+          <div class="doctor-title">{{ clinic.doctor.title }}</div>
+          {% for edu in clinic.doctor.education %}
+          <div class="edu-item"><span class="edu-icon">🎓</span>{{ edu }}</div>
+          {% endfor %}
+          <div class="memberships">
+            {% for m in clinic.doctor.memberships %}
+            <span class="badge">{{ m }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="about-bio">{{ clinic.doctor.bio }}</p>
+        <h3 class="about-subtitle">ทำไมต้องเลือกคลินิกของเรา?</h3>
+        <div class="highlight-item"><div class="highlight-icon">🏆</div><div><div class="highlight-ttl">มาตรฐานระดับสากล</div><div class="highlight-dsc">คลินิกได้รับการรับรองมาตรฐาน ISO พร้อมระบบ Straumann®, Zimmer Biomet และ 3M ระดับโลก</div></div></div>
+        <div class="highlight-item"><div class="highlight-icon">🔬</div><div><div class="highlight-ttl">ทันตกรรมดิจิทัล</div><div class="highlight-dsc">การสแกน 3D CBCT, ครอบฟัน CAD/CAM ในวันเดียว, ออกแบบรอยยิ้มดิจิทัล และการสแกนช่องปาก</div></div></div>
+        <div class="highlight-item"><div class="highlight-icon">💉</div><div><div class="highlight-ttl">การรักษาที่ไม่เจ็บปวด</div><div class="highlight-dsc">การฉีดยาชาด้วยคอมพิวเตอร์, ตัวเลือกยาระงับความรู้สึก และแนวทางที่อ่อนโยนเน้นผู้ป่วยเป็นศูนย์กลาง</div></div></div>
+        <div class="highlight-item"><div class="highlight-icon">🌐</div><div><div class="highlight-ttl">ทีมงานหลายภาษา</div><div class="highlight-dsc">สื่อสารได้คล่องแคล่วทั้งภาษาไทย อังกฤษ และญี่ปุ่น ไม่มีอุปสรรคด้านภาษาสำหรับผู้ป่วยต่างชาติ</div></div></div>
+        <div class="highlight-item"><div class="highlight-icon">✈️</div><div><div class="highlight-ttl">บริการสนับสนุนนักท่องเที่ยว</div><div class="highlight-dsc">บริการรับ-ส่งสนามบิน, พันธมิตรโรงแรม และการวางแผนการรักษาก่อนเดินทางมาถึง</div></div></div>
+        <p class="payment-label">ช่องทางชำระเงิน</p>
+        <div class="payment-tags">
+          {% for p in clinic.payment %}<span class="payment-tag">{{ p }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-head">
+      <div>
+        <span class="section-label">บริการของเรา</span>
+        <h2 class="section-title">บริการทันตกรรมของเรา</h2>
+      </div>
+      <p class="services-desc">การดูแลครบวงจรภายใต้หลังคาเดียว ตั้งแต่สุขอนามัยช่องปากทั่วไป จนถึงการบูรณะฟันทั้งปาก</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-cat="all">บริการทั้งหมด</button>
+      <button class="filter-btn" data-cat="preventive">การป้องกัน</button>
+      <button class="filter-btn" data-cat="cosmetic">ความสวยงาม</button>
+      <button class="filter-btn" data-cat="restorative">การบูรณะฟัน</button>
+      <button class="filter-btn" data-cat="orthodontic">จัดฟัน</button>
+    </div>
+    <div class="services-grid">
+      {% set icons = {'tooth':'🦷','sparkles':'✨','implant':'🔩','veneers':'💎','braces':'😁','root':'🩻','crown':'👑','child':'🧒'} %}
+      {% set cat_class = {'preventive':'cat-preventive','cosmetic':'cat-cosmetic','restorative':'cat-restorative','orthodontic':'cat-orthodontic'} %}
+      {% set cat_label = {'preventive':'การป้องกัน','cosmetic':'ความสวยงาม','restorative':'การบูรณะฟัน','orthodontic':'จัดฟัน'} %}
+      {% for s in services %}
+      <div class="service-card" data-category="{{ s.category }}">
+        <div class="svc-icon">{{ icons.get(s.icon, '🦷') }}</div>
+        <span class="svc-cat {{ cat_class.get(s.category, '') }}">{{ cat_label.get(s.category, s.category) }}</span>
+        <div class="svc-name">{{ s.name }}</div>
+        <div class="svc-name-en">{{ s.name_en }}</div>
+        <p class="svc-desc">{{ s.description }}</p>
+        <div class="svc-highlights">
+          {% for h in s.highlights %}<div class="svc-hl">{{ h }}</div>{% endfor %}
+        </div>
+        <div class="svc-footer">
+          <span>⏱</span><span class="svc-duration">{{ s.duration }}</span>
+          <a href="#contact" class="svc-book">จองเลย →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-head">
+      <div>
+        <span class="section-label">ราคาโปร่งใส</span>
+        <h2 class="section-title">ค่าบริการรักษา</h2>
+        <p class="pricing-sub">ราคาทั้งหมดรวมค่าปรึกษา ไม่มีค่าใช้จ่ายซ่อนเร้น</p>
+      </div>
+      <div class="currency-toggle">
+        <button class="cur-btn active" data-currency="thb">บาท ฿</button>
+        <button class="cur-btn" data-currency="usd">USD $</button>
+        <button class="cur-btn" data-currency="eur">EUR €</button>
+      </div>
+    </div>
+    <div class="tab-bar">
+      {% for cat in pricing.keys() %}
+      <button class="tab-btn {% if loop.first %}active{% endif %}" data-panel="{{ loop.index }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+    <div class="pricing-table">
+      {% for cat, rows in pricing.items() %}
+      <div class="pricing-panel {% if loop.first %}active{% endif %}" id="panel-{{ loop.index }}">
+        <div class="pt-header">
+          <span>บริการ</span>
+          <span class="price-label">ราคา (บาท ฿)</span>
+          <span>หมายเหตุ</span>
+        </div>
+        {% for row in rows %}
+        <div class="pt-row">
+          <span class="pt-svc">{{ row.service }}</span>
+          <span class="pt-price" data-thb="{{ row.thb }}" data-usd="{{ row.usd }}" data-eur="{{ row.eur }}">{{ "{:,}".format(row.thb) }}</span>
+          <span class="pt-note">{{ row.notes if row.notes else '—' }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="pricing-footer">
+      <p class="pricing-disclaimer">
+        * ราคาเป็นราคาโดยประมาณ อาจแตกต่างตามความซับซ้อนของแต่ละกรณี
+        มีแผนผ่อนชำระ อัตราแลกเปลี่ยนอ้างอิง: 1 USD ≈ 35.8 บาท · 1 EUR ≈ 39 บาท
+      </p>
+      <a href="#contact" class="btn-quote">รับใบเสนอราคาฟรี →</a>
+    </div>
+    <div class="compare-box">
+      <div class="gold-bar"></div>
+      <h3 class="compare-title">ประหยัด 60–80% เมื่อเทียบกับราคาในต่างประเทศ</h3>
+      <p class="compare-desc">แม้รวมค่าเดินทางและที่พักแล้ว การทำฟันที่กรุงเทพฯ ยังคุ้มค่ากว่ามาก</p>
+      <div class="compare-grid">
+        {% for c in [
+          {'service':'รากฟันเทียม','bkk':'$1,258','usa':'$4,500+','uk':'£3,200+','au':'A$5,500+'},
+          {'service':'วีเนียร์พอร์ซเลน','bkk':'$279','usa':'$1,200+','uk':'£800+','au':'A$1,500+'},
+          {'service':'Invisalign ครบชุด','bkk':'$2,654','usa':'$7,000+','uk':'£4,500+','au':'A$8,000+'},
+          {'service':'ฟอกสีฟัน Zoom!','bkk':'$224','usa':'$800+','uk':'£600+','au':'A$1,000+'}
+        ] %}
+        <div class="compare-card">
+          <div class="compare-svc">{{ c.service }}</div>
+          <div class="compare-row highlight"><span class="compare-country">🇹🇭 กรุงเทพฯ</span><span class="compare-price">{{ c.bkk }}</span></div>
+          <div class="compare-row"><span class="compare-country">🇺🇸 สหรัฐอเมริกา</span><span class="compare-price">{{ c.usa }}</span></div>
+          <div class="compare-row"><span class="compare-country">🇬🇧 สหราชอาณาจักร</span><span class="compare-price">{{ c.uk }}</span></div>
+          <div class="compare-row"><span class="compare-country">🇦🇺 ออสเตรเลีย</span><span class="compare-price">{{ c.au }}</span></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testi-header">
+      <div>
+        <div class="testi-label">รีวิวจากผู้ป่วย</div>
+        <h2 class="section-title" style="color:var(--white)">ผู้ป่วยของเราพูดถึงอะไร</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="testi-rating">
+          <div class="testi-score">4.9</div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-count">{{ testimonials|length }} รีวิว</div>
+        </div>
+        <div class="testi-nav">
+          <button class="nav-btn" id="btn-prev" disabled>←</button>
+          <button class="nav-btn" id="btn-next">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="testi-grid">
+      {% for t in testimonials %}
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-user">
+            <div class="testi-avatar">{{ t.flag }}</div>
+            <div>
+              <div class="testi-name">{{ t.name }}</div>
+              <div class="testi-country">{{ t.country }}</div>
+            </div>
+          </div>
+          <div class="stars">{% for i in range(t.rating) %}★{% endfor %}</div>
+        </div>
+        <div class="testi-service">{{ t.service }}</div>
+        <p class="testi-text"><span class="testi-quote">"</span>{{ t.text }}</p>
+        <div class="testi-date">{{ t.date }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="testi-dots">
+      {% set pages = ((testimonials|length) / 3)|round(0,'ceil')|int %}
+      {% for i in range(pages) %}<div class="dot {% if i == 0 %}active{% endif %}"></div>{% endfor %}
+    </div>
+    <div class="google-badge">
+      <div class="google-badge-inner">
+        <span style="font-size:28px">⭐</span>
+        <div>
+          <div class="gb-title">4.9 / 5.0 — Google Reviews</div>
+          <div class="gb-sub">จากรีวิวผู้ป่วยที่ยืนยันแล้วกว่า 340 รายการ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="section-label">ติดต่อเรา</span>
+    <h2 class="section-title">จองการเข้าพบ</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="gold-bar"></div>
+        <div class="contact-info-body">
+          <div class="contact-info-title">ข้อมูลติดต่อ</div>
+          <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-lbl">ที่อยู่</div><div class="ci-val">{{ clinic.address }}</div></div></div>
+          <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-lbl">โทรศัพท์</div><div class="ci-val">{{ clinic.phone }}</div></div></div>
+          <div class="ci-item"><div class="ci-icon">📱</div><div><div class="ci-lbl">มือถือ</div><div class="ci-val">{{ clinic.mobile }}</div></div></div>
+          <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-lbl">อีเมล</div><div class="ci-val">{{ clinic.email }}</div></div></div>
+          <div class="ci-item"><div class="ci-icon">💬</div><div><div class="ci-lbl">LINE ID</div><div class="ci-val">{{ clinic.line_id }}</div></div></div>
+          <div class="hours-title">เวลาทำการ</div>
+          <div class="hours-row"><span class="hours-day">จันทร์ – ศุกร์</span><span class="hours-time">{{ clinic.hours.monday_friday }}</span></div>
+          <div class="hours-row"><span class="hours-day">เสาร์</span><span class="hours-time">{{ clinic.hours.saturday }}</span></div>
+          <div class="hours-row"><span class="hours-day">อาทิตย์</span><span class="hours-time">{{ clinic.hours.sunday }}</span></div>
+          <div class="map-placeholder">
+            <div class="map-inner">
+              <span style="font-size:32px">🗺️</span>
+              <span style="color:rgba(255,255,255,.6);font-size:13px">สุขุมวิท ซอย 11 กรุงเทพมหานคร</span>
+            </div>
+            <a href="https://maps.google.com/?q=Sukhumvit+Soi+11+Bangkok" target="_blank" rel="noopener noreferrer" class="map-link">เปิดใน Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-box">
+        <div class="form-tabs">
+          <button class="form-tab active" data-tab="contact">💬 ส่งข้อความ</button>
+          <button class="form-tab" data-tab="appointment">📅 จองนัดหมาย</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">ส่งข้อความสำเร็จแล้ว!</div>
+          <p class="success-msg" id="success-msg"></p>
+          <p class="success-ref" id="success-ref"></p>
+          <button class="btn-reset" id="btn-reset">ส่งข้อความอีกครั้ง</button>
+        </div>
+        <form id="contact-form">
+          <input type="hidden" id="current-tab" value="contact">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">ชื่อ-นามสกุล *</label><input id="f-name" class="form-input" type="text" placeholder="ชื่อของคุณ" required></div>
+            <div class="form-group"><label class="form-label">อีเมล *</label><input id="f-email" class="form-input" type="email" placeholder="your@email.com" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">โทรศัพท์ / WhatsApp</label><input id="f-phone" class="form-input" type="tel" placeholder="+66 8X XXX XXXX"></div>
+            <div class="form-group">
+              <label class="form-label">บริการที่สนใจ</label>
+              <select id="f-service" class="form-select">
+                <option value="">เลือกบริการ...</option>
+                {% for s in ['ตรวจฟันและขูดหินปูน','ฟอกสีฟัน','รากฟันเทียม','วีเนียร์เซรามิก','จัดฟัน / อินวิซาไลน์','รักษารากฟัน','ครอบฟันและสะพานฟัน','ทันตกรรมเด็ก','ทำสวยรอยยิ้ม','อื่นๆ / ยังไม่แน่ใจ'] %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="appointment-fields" id="appt-fields">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">วันที่ต้องการ *</label><input id="f-date" class="form-input" type="date"></div>
+              <div class="form-group">
+                <label class="form-label">เวลาที่ต้องการ *</label>
+                <select id="f-time" class="form-select">
+                  <option value="">เลือกเวลา...</option>
+                  {% for h in ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'] %}
+                  <option value="{{ h }}">{{ h }} น.</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-group full" id="msg-group">
+            <label class="form-label" id="msg-label">ข้อความ *</label>
+            <textarea id="f-message" class="form-textarea" placeholder="บอกเราเกี่ยวกับปัญหาทางทันตกรรมของคุณ..." required></textarea>
+          </div>
+          <div class="form-error" id="form-error">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง หรือโทรหาเราโดยตรง</div>
+          <button type="submit" class="btn-submit" id="btn-submit">ส่งข้อความ →</button>
+          <p class="form-note">เราตอบกลับภายใน 2 ชั่วโมงในเวลาทำการ สำหรับเหตุฉุกเฉินโทร <strong>{{ clinic.mobile }}</strong></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-brand-icon">🦷</span>
+          <div>
+            <div class="footer-brand-name">{{ clinic.name }}</div>
+            <div class="footer-brand-sub">{{ clinic.name_en }}</div>
+          </div>
+        </div>
+        <p class="footer-desc">บริการทันตกรรมระดับพรีเมียมใจกลางกรุงเทพมหานคร ได้รับความไว้วางใจจากผู้ป่วยกว่า 40 ประเทศ</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">L</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">บริการ</div>
+        {% for s in ['ตรวจฟันและขูดหินปูน','ฟอกสีฟัน','รากฟันเทียม','วีเนียร์เซรามิก','จัดฟัน','รักษารากฟัน','ครอบฟันและสะพานฟัน'] %}
+        <a href="#services" class="footer-link">{{ s }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <div class="footer-col-title">ลิงก์ด่วน</div>
+        <a href="#about"        class="footer-link">เกี่ยวกับ ดร. อารยา</a>
+        <a href="#pricing"      class="footer-link">ราคาค่าบริการ</a>
+        <a href="#testimonials" class="footer-link">รีวิวจากผู้ป่วย</a>
+        <a href="#contact"      class="footer-link">จองนัดหมาย</a>
+        <a href="#about"        class="footer-link">ท่องเที่ยวเชิงทันตกรรม</a>
+        <a href="#contact"      class="footer-link">คำถามที่พบบ่อย</a>
+      </div>
+      <div>
+        <div class="footer-col-title">ติดต่อ</div>
+        <div class="footer-ci"><span class="footer-ci-icon">📍</span><span class="footer-ci-val">{{ clinic.address }}</span></div>
+        <div class="footer-ci"><span class="footer-ci-icon">📞</span><span class="footer-ci-val">{{ clinic.phone }}</span></div>
+        <div class="footer-ci"><span class="footer-ci-icon">✉️</span><span class="footer-ci-val">{{ clinic.email }}</span></div>
+        <div class="footer-ci"><span class="footer-ci-icon">💬</span><span class="footer-ci-val">LINE: {{ clinic.line_id }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2025 {{ clinic.name }} สงวนลิขสิทธิ์</p>
+      <div class="footer-legal">
+        <a href="#">นโยบายความเป็นส่วนตัว</a>
+        <a href="#">ข้อกำหนดการให้บริการ</a>
+        <a href="#">แผนผังเว็บไซต์</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', path='app.js') }}"></script>
+</body>
+</html>
